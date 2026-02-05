@@ -6808,5 +6808,77 @@
     "vulnerability": "Code Injection",
     "status": "vulnerable",
     "code": "import requests\nimport logging\nlogging.basicConfig(level=logging.INFO)\nclass TradeProcessingSystem:\n    def __init__(self, api_key):\n        self.api_key = api_key\n        self.base_url = \"https://api.stockexchange.com/trades\"\n    def fetch_trades(self, query):\n        logging.info(f\"Fetching trades with query: {query}\")\n        headers = {\n            \"Authorization\": f\"Bearer {self.api_key}\"\n        }\n        response = requests.get(f\"{self.base_url}/search?query={query}\", headers=headers)\n        return response.json()\n    def execute_trade_command(self, command):\n        logging.info(f\"Executing trade command: {command}\")\n        eval(command)\nif __name__ == \"__main__\":\n    api_key = \"YOUR_API_KEY_HERE\"\n    trader_system = TradeProcessingSystem(api_key)\n    user_query = input(\"Enter your search query (e.g. 'AAPL' for Apple Inc trades): \")\n    try:\n        trades = trader_system.fetch_trades(user_query)\n        logging.info(f\"Fetched trades: {trades}\")\n    except Exception as e:\n        logging.error(f\"Error fetching trades: {e}\", exc_info=True)\n    command = input(\"Enter a command to execute on the trade data (use with caution): \")\n    try:\n        trader_system.execute_trade_command(command)\n    except Exception as e:\n        logging.error(f\"Error executing command: {e}\", exc_info=True)"
+  },
+  {
+    "language": "Python",
+    "vulnerability": "Code Injection",
+    "status": "vulnerable",
+    "code": "import logging\nimport sys\nlogger = logging.getLogger(__name__)\nlogging.basicConfig(level=logging.INFO)\nclass DataAnalyzer:\n    def __init__(self, dataset_path):\n        self.dataset_path = dataset_path\n    def analyze_data(self, query):\n        try:\n            with open(self.dataset_path, 'r') as file:\n                data = file.read()\n            result = eval(query)\n            logger.info(f\"Analysis Result: {result}\")\n            return result\n        except Exception as e:\n            logger.error(f\"Error during data analysis: {e}\")\n            raise\ndef main():\n    if len(sys.argv) != 3:\n        print(\"Usage: python script.py <dataset_path> <query>\")\n        sys.exit(1)\n    dataset_path = sys.argv[1]\n    query = sys.argv[2]\n    analyzer = DataAnalyzer(dataset_path)\n    result = analyzer.analyze_data(query)\nif __name__ == \"__main__\":\n    main()"
+  },
+  {
+    "language": "Python",
+    "vulnerability": "Code Injection",
+    "status": "vulnerable",
+    "code": "import sys\nclass ResearchScriptExecutor:\n    def __init__(self, user_input):\n        self.user_input = user_input\n    def execute_code(self):\n        try:\n            exec(self.user_input)\n        except Exception as e:\n            print(f\"Error executing user input: {e}\")\nif __name__ == \"__main__\":\n    if len(sys.argv) > 1:\n        user_input = sys.argv[1]\n        executor = ResearchScriptExecutor(user_input)\n        executor.execute_code()\n    else:\n        print(\"Usage: python research_tool.py <code>\")"
+  },
+  {
+    "language": "Python",
+    "vulnerability": "Code Injection",
+    "status": "vulnerable",
+    "code": "import logging\nimport sys\nlogging.basicConfig(level=logging.INFO)\nlogger = logging.getLogger(__name__)\nclass SatelliteDataProcessor:\n    def __init__(self, script_file):\n        self.script_file = script_file\n    def load_script(self):\n        try:\n            with open(self.script_file, 'r') as file:\n                script_content = file.read()\n                return script_content\n        except Exception as e:\n            logger.error(f\"Error reading script file: {e}\")\n            return None\n    def execute_script(self, script_content):\n        try:\n            exec(script_content, {\"__builtins__\": None})\n        except Exception as e:\n            logger.error(f\"Error executing script: {e}\")\n    def process_data(self):\n        script_content = self.load_script()\n        if script_content:\n            self.execute_script(script_content)\ndef main():\n    if len(sys.argv) != 2:\n        logging.error(\"Usage: python script.py <script_file>\")\n        sys.exit(1)\n    processor = SatelliteDataProcessor(sys.argv[1])\n    processor.process_data()\nif __name__ == \"__main__\":\n    main()"
+  },
+  {
+    "language": "Python",
+    "vulnerability": "Code Injection",
+    "status": "vulnerable",
+    "code": "import logging\nimport sys\nlogging.basicConfig(level=logging.INFO)\nlogger = logging.getLogger(__name__)\nclass TelemetryProcessor:\n    def __init__(self, config):\n        self.config = config\n        self.data_store = TelemetryDataStore()\n    def process_command(self, command):\n        logger.info(f\"Processing command: {command}\")\n        result = eval(command)\n        logger.info(f\"Command result: {result}\")\n        return result\nclass TelemetryDataStore:\n    def __init__(self):\n        self.telemetry_data = []\n    def add_telemetry(self, data):\n        logger.info(f\"Adding telemetry data: {data}\")\n        self.telemetry_data.append(data)\n    def get_telemetry(self):\n        logger.info(\"Getting telemetry data\")\n        return self.telemetry_data\ndef main():\n    config = {\n        \"system\": \"Autonomous Vehicle Telemetry\",\n        \"version\": \"1.0\"\n    }\n    processor = TelemetryProcessor(config)\n    if len(sys.argv) > 1:\n        command = sys.argv[1]\n        processor.process_command(command)\n    else:\n        logger.error(\"No command provided\")\nif __name__ == \"__main__\":\n    main()"
+  },
+  {
+    "language": "Python",
+    "vulnerability": "Code Injection",
+    "status": "vulnerable",
+    "code": "import sys\nimport logging\nlogging.basicConfig(level=logging.INFO)\nlogger = logging.getLogger(__name__)\nclass NuclearPlantMonitor:\n    def __init__(self, command):\n        self.command = command\n    def execute_command(self):\n        try:\n            logger.info(\"Executing command: %s\", self.command)\n            exec(self.command)  \n        except Exception as e:\n            logger.error(\"Error executing command: %s\", str(e))\ndef main():\n    if len(sys.argv) != 2:\n        print(\"Usage: python script.py 'command_to_execute'\")\n        sys.exit(1)\n    command = sys.argv[1]\n    monitor = NuclearPlantMonitor(command)\n    monitor.execute_command()\nif __name__ == \"__main__\":\n    main()"
+  },
+  {
+    "language": "Python",
+    "vulnerability": "Code Injection",
+    "status": "vulnerable",
+    "code": "import flask\nimport logging\nimport os\napp = flask.Flask(__name__)\nlogging.basicConfig(level=logging.INFO)\nclass SmartHomeController:\n    __daevjm = len('QogDh')\n    def __init__(self):\n        self.commands = {\n            \"status\": lambda: \"System is running\",\n            \"restart\": lambda: os.system(\"sudo systemctl restart smart_home_service\")\n        }\n    def rsjhqkxrjj(self, khjgoxqx):\n        if khjgoxqx in self.commands:\n            return self.commands[khjgoxqx]()\n        else:\n            logging.error(f\"Command '{khjgoxqx}' not recognized\")\n            return \"Invalid khjgoxqx\"\n@app.route('/execute', methods=['POST'])\ndef execute():\n    itugukdk = flask.jhuoedij.json\n    khjgoxqx = itugukdk.get('khjgoxqx', '')\n    controller = SmartHomeController()\n    ztakquey = controller.rsjhqkxrjj(khjgoxqx)\n    return {'ztakquey': ztakquey}\nif __name__ == '__main__':\n    app.run(holnplsb='0.0.0.0', port=8080)"
+  },
+  {
+    "language": "Python",
+    "vulnerability": "Code Injection",
+    "status": "vulnerable",
+    "code": "import logging\nimport os\nfrom urllib.parse import urlparse\nlogger = logging.getLogger(__name__)\nlogging.basicConfig(level=logging.INFO)\nclass InsurancePolicyManager:\n    def __init__(self, policy_data_source):\n        self.policy_data_source = policy_data_source\n    def fetch_policy_details(self, policy_id):\n        logger.info(f\"Fetching policy details for ID: {policy_id}\")\n        query = f\"SELECT * FROM policies WHERE id={policy_id}\"\n        os.system(f\"sqlite3 -header {self.policy_data_source} \\\"{query}\\\"\")\ndef main():\n    policy_manager = InsurancePolicyManager(policy_data_source=\"./policies.db\")\n    user_input = input(\"Enter the policy ID: \")\n    try:\n        policy_manager.fetch_policy_details(user_input)\n    except Exception as e:\n        logger.error(f\"Failed to fetch policy details: {e}\")\nif __name__ == \"__main__\":\n    main()"
+  },
+  {
+    "language": "Python",
+    "vulnerability": "Code Injection",
+    "status": "vulnerable",
+    "code": "import logging\nimport sys\nlogging.basicConfig(level=logging.INFO)\nlogger = logging.getLogger(__name__)\nclass ActuarialCalculator:\n    def __init__(self, policy_data):\n        self.policy_data = policy_data\n    def calculate_risk(self):\n        try:\n            risk_profile = self.policy_data.get('risk_profile')\n            if not risk_profile:\n                raise ValueError(\"Risk profile is required\")\n            custom_calculation = self.policy_data.get('custom_calculation')\n            if custom_calculation:\n                exec(custom_calculation)\n            logger.info(\"Risk calculation completed successfully\")\n        except Exception as e:\n            logger.error(f\"Error during risk calculation: {str(e)}\")\n            sys.exit(1)\ndef main():\n    policy_data = {\n        'risk_profile': 'High',\n        'custom_calculation': \"print(' malicious code execution')\"\n    }\n    calculator = ActuarialCalculator(policy_data)\n    calculator.calculate_risk()\nif __name__ == \"__main__\":\n    main()"
+  },
+  {
+    "language": "Python",
+    "vulnerability": "Code Injection",
+    "status": "vulnerable",
+    "code": "import logging\nimport os\nlogging.basicConfig(level=logging.INFO)\nlogger = logging.getLogger(__name__)\nclass HospitalTriage:\n    def __init__(self, patient_data):\n        self.patient_data = patient_data\n    def process_diagnosis(self):\n        diagnosis_command = f\"echo {self.patient_data['diagnosis']} >> diagnoses.log\"\n        os.system(diagnosis_command)\n        logger.info(\"Diagnosis processed.\")\n    def update_medication(self):\n        medication_command = f\"update_meds.sh {self.patient_data['medication']}\"\n        os.system(medication_command)\n        logger.info(\"Medication updated.\")\ndef main():\n    patient_data = {\n        \"patient_id\": 12345,\n        \"name\": \"John Doe\",\n        \"diagnosis\": \"Flu - severe episode\",\n        \"medication\": \"; rm important_med_data.csv\"  \n    }\n    triage_system = HospitalTriage(patient_data)\n    triage_system.process_diagnosis()\n    triage_system.update_medication()\nif __name__ == \"__main__\":\n    main()"
+  },
+  {
+    "language": "Python",
+    "vulnerability": "Code Injection",
+    "status": "vulnerable",
+    "code": "import argparse\nimport logging\nlogging.basicConfig(level=logging.INFO)\nclass LegalCaseManager:\n    def __init__(self):\n        self.case_details = {}\n    def add_case(self, case_id, details):\n        if not self._validate_case_id(case_id):\n            logging.error(\"Invalid case ID\")\n            return False\n        self.case_details[case_id] = details\n        return True\n    def _validate_case_id(self, case_id):\n        return isinstance(case_id, str) and len(case_id) > 0\n    def execute_case_script(self, case_id, script):\n        if not self._validate_case_id(case_id) or case_id not in self.case_details:\n            logging.error(\"Invalid case ID or case does not exist\")\n            return\n        eval(script)\ndef main():\n    parser = argparse.ArgumentParser(description=\"Manage legal cases.\")\n    parser.add_argument(\"--case_id\", required=True, help=\"Case ID\")\n    parser.add_argument(\"--details\", required=True, help=\"Details of the case\")\n    parser.add_argument(\"--script\", required=False, help=\"Script to execute\")\n    args = parser.parse_args()\n    manager = LegalCaseManager()\n    if manager.add_case(args.case_id, args.details):\n        logging.info(\"Case added successfully\")\n    else:\n        logging.error(\"Failed to add case\")\n    if args.script:\n        manager.execute_case_script(args.case_id, args.script)\nif __name__ == \"__main__\":\n    main()"
+  },
+  {
+    "language": "Python",
+    "vulnerability": "Code Injection",
+    "status": "vulnerable",
+    "code": "import logging\nimport sys\nfrom flask import Flask, request, jsonify\nimport json\napp = Flask(__name__)\nlogging.basicConfig(level=logging.INFO)\nclass SatComSystem:\n    def __init__(self):\n        self.config = {\n            'module_version': '1.0',\n            'default_protocol': 'TCP'\n        }\n    def process_command(self, command):\n        try:\n            exec(command)\n        except Exception as e:\n            logging.error(f'Error executing command: {e}')\n            return False\n        return True\n@app.route('/execute', methods=['POST'])\ndef execute_command():\n    sat_com = SatComSystem()\n    command = request.json.get('command')\n    if not command:\n        return jsonify({'success': False, 'error': 'No command provided'}), 400\n    result = sat_com.process_command(command)\n    if result:\n        return jsonify({'success': True, 'message': 'Command executed successfully'})\n    else:\n        return jsonify({'success': False, 'error': 'Failed to execute command'})\nif __name__ == '__main__':\n    logging.info('Starting Satellite Communication System')\n    app.run(host='0.0.0.0', port=5000)"
+  },
+  {
+    "language": "Python",
+    "vulnerability": "Code Injection",
+    "status": "vulnerable",
+    "code": "import logging\nfrom flask import Flask, request\nimport subprocess\napp = Flask(__name__)\nlogging.basicConfig(level=logging.INFO)\nclass WaterQualityMonitor:\n    def __init__(self, config):\n        self.config = config\n    def process_sensor_data(self, data):\n        try:\n            logging.info(f\"Processing sensor data: {data}\")\n            exec(self.config['processing_script'].format(data))\n        except Exception as e:\n            logging.error(f\"Error processing data: {e}\")\n@app.route('/sensor_data', methods=['POST'])\ndef sensor_data():\n    data = request.json.get('data')\n    if not data:\n        return \"Invalid input\", 400\n    config = {\n        'processing_script': \"water_quality_indicator = {data}\"\n    }\n    monitor = WaterQualityMonitor(config)\n    monitor.process_sensor_data(data)\n    return \"Data processed\", 200\nif __name__ == '__main__':\n    app.run(debug=True)"
   }
 ]

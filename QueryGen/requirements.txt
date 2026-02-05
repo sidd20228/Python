@@ -1,0 +1,6 @@
+# Core dependencies for query_gen.py
+requests>=2.31.0
+
+# Note: All other imports (os, json, shutil, logging, subprocess, sys, time, 
+# fcntl, argparse, hashlib, ast, typing, multiprocessing, re) are part of 
+# Python's standard library and don't need to be installed
