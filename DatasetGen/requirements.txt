@@ -1,0 +1,5 @@
+# Core dependencies for generate_dataset.py
+requests>=2.31.0
+
+# Note: All other imports (random, re, json, time, argparse, sys, os, string) 
+# are part of Python's standard library and don't need to be installed
